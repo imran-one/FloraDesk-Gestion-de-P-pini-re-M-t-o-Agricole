@@ -1,6 +1,18 @@
 import { removePlant } from "./inventory.js";
 import { calculateKpis } from "./kips.js";
 
+export function renderError(errors){
+  const listErrors = document.getElementById('error-form');
+  listErrors.replaceChildren();
+
+  errors.forEach((error)=>{
+    const li = document.createElement('li');
+    li.textContent = error;
+
+    listErrors.append(li);
+  });
+}
+
 export function renderKpis(kpis){
     const count = document.getElementById('kpi-count');
     const value = document.getElementById('kpi-value');
