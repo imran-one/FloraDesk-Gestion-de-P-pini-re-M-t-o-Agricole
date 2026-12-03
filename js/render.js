@@ -1,3 +1,4 @@
+import { removePlant } from "./inventory.js";
 export function renderKpis(kpis){
     const count = document.getElementById('kpi-count');
     const value = document.getElementById('kpi-value');
@@ -58,8 +59,15 @@ export function renderPlants(plants) {
       badge.textContent = "Stock critique";
       list.append(badge);
     }
-    
+
     list.append(actions);
+    delet.addEventListener("click",()=>{
+        if (confirm("Supprimer cette plante ?")){
+        const newPlants = removePlant(plants,plant.id);
+        renderKpis(newPlants);
+        renderPlants(newPlants);
+        }
+    });
     lists.append(list);
   });
 }
