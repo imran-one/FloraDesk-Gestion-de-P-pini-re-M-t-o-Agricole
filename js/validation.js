@@ -1,4 +1,4 @@
-function readFormData() {
+export function readFormData() {
   const name = document.getElementById("name").value.trim();
   const price = document.getElementById("price").value;
   const category = document.getElementById("category").value;
@@ -9,25 +9,41 @@ function readFormData() {
 }
 export function validatePlant(data) {
   const errors = [];
+
   if (!/^[A-Za-zÀ-ÿ' -]{2,50}$/.test(data.name)) {
     errors.push(
       "Le nom doit contenir entre 2 et 50 lettres (espaces, tirets et apostrophes autorisés).",
     );
   }
-  if (!/^\d+$/.test(data.quantity)) {
-    errors.push("La quantité doit être un nombre entier positif.");
+
+  if (!/^[1-9]\d*$/.test(data.quantity)) {
+    errors.push("La quantité doit être un nombre entier strictement positif.");
   }
-  if (!/^\d+(\.\d{1,2})?$/.test(data.price)) {
-    errors.push("Le prix doit être un nombre positif (2 décimales maximum).");
+
+  if (!/^\d+(\.\d{1,2})?$/.test(data.price) || Number(data.price) <= 0) {
+    errors.push(
+      "Le prix doit être un nombre strictement positif (2 décimales maximum).",
+    );
   }
-  if (data.image !== "" && !/^https?:\/\/\S+$/.test(data.image)) {
-    errors.push("L'URL de l'image doit commencer par http:// ou https://.");
+
+  if (data.image !== "") {
+    try {
+      const url = new URL(data.image);
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        errors.push("L'URL de l'image doit commencer par http:// ou https://.");
+      }
+    } catch {
+      errors.push("L'URL de l'image n'est pas valide.");
+    }
   }
-  if (data.category == "") {
+
+  if (data.category === "") {
     errors.push("Veuillez choisir une catégorie.");
   }
-  if (data.exposition == "") {
+
+  if (data.exposition === "") {
     errors.push("Veuillez choisir une exposition.");
   }
+
   return errors;
 }
