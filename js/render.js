@@ -1,4 +1,6 @@
 import { removePlant } from "./inventory.js";
+import { calculateKpis } from "./kips.js";
+
 export function renderKpis(kpis){
     const count = document.getElementById('kpi-count');
     const value = document.getElementById('kpi-value');
@@ -64,8 +66,8 @@ export function renderPlants(plants) {
     delet.addEventListener("click",()=>{
         if (confirm("Supprimer cette plante ?")){
         const newPlants = removePlant(plants,plant.id);
-        renderKpis(newPlants);
         renderPlants(newPlants);
+        renderKpis(calculateKpis(newPlants));
         }
     });
     lists.append(list);
