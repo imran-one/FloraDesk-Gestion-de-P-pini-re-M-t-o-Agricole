@@ -58,6 +58,7 @@ export function renderPlants(plants) {
       badge.textContent = "Stock critique";
       list.append(badge);
     }
+    
     list.append(actions);
     lists.append(list);
   });
