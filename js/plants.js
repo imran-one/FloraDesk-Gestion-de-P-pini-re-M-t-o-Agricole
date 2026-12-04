@@ -23,6 +23,11 @@ export function deletPlant(id){
     plants = removePlant(plants,id);
 }
 
+export function updatePlant(id, data){
+    plants = plants.map((plant) => plant.id === id ? { ...plant, ...data, price: Number(data.price),
+          quantity: Number(data.quantity) } : plant);
+}
+
 export function getPlants() {
   return plants;
 }
