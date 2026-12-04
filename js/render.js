@@ -23,7 +23,7 @@ export function renderKpis(kpis){
     stock.textContent = kpis.totalStock;
 }
 
-export function renderPlants(plants, Edit) {
+export function renderPlants(plants, onEdit) {
   const lists = document.getElementById("list-plants");
   lists.replaceChildren();
 
@@ -75,11 +75,11 @@ export function renderPlants(plants, Edit) {
     }
 
     list.append(actions);
-    edit.addEventListener("click",()=> Edit(plant));
+    edit.addEventListener("click",()=> onEdit(plant));
     delet.addEventListener("click",()=>{
         if (confirm("Supprimer cette plante ?")){
         deletPlant(plant.id)
-        renderPlants(getPlants(), Edit);
+        renderPlants(getPlants(), onEdit);
         renderKpis(calculateKpis(getPlants()));
         }
     });
