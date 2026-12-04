@@ -64,7 +64,7 @@
             <div>
                     <h2 class="text-[#2e7d32] text-2xl font-bold mb-5">Ajouter une plante</h2>
                     <section class="bg-white p-4 md:p-5 mb-6 rounded-[10px]">
-                        <form id="plant-form" class="flex flex-col gap-2.5">
+                        <form id="plant-form" novalidate class="flex flex-col gap-2.5">
                             <label for="name">Nom de la plante :</label>
                             <input type="text" id="name" required class="p-2.5 border border-[#ccc] rounded-[5px]">
                             <label for="category">Catégorie :</label>
@@ -85,15 +85,16 @@
                                 <option value="Ombre">Ombre</option>
                             </select>
                             <label for="quantity">Quantité :</label>
-                            <input type="number" id="quantity" min="0" required
+                            <input type="number" id="quantity" required
                                 class="p-2.5 border border-[#ccc] rounded-[5px]">
                             <label for="price">Prix unitaire (DH) :</label>
-                            <input type="number" id="price" min="0" required
+                            <input type="number" id="price" required
                                 class="p-2.5 border border-[#ccc] rounded-[5px]">
                             <label for="image">URL de l'image :</label>
                             <input type="url" id="image" class="p-2.5 border border-[#ccc] rounded-[5px]">
                             <button type="submit"
                                 class="bg-[#2e7d32] text-white px-[15px] py-2.5 rounded-[5px] cursor-pointer transition duration-300 hover:bg-[#1b5e20] hover:scale-105">Ajouter</button>
+                            <ul id="error-form" class="text-red-700 font-bold"></ul>
                         </form>
                     </section>
             </div>
