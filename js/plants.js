@@ -1,4 +1,4 @@
-import { removePlant } from "./inventory";
+import { removePlant } from "./inventory.js";
 async function loadPlants() {
   const response = await fetch("./plants.json");
   const data = await response.json();
