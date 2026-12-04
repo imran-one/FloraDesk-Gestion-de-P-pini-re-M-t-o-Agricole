@@ -1,8 +1,8 @@
 import { deletPlant, getPlants } from "./plants.js";
 import { calculateKpis } from "./kips.js";
 
-export function renderError(errors){
-  const listErrors = document.getElementById('error-form');
+export function renderError(errors,listid){
+  const listErrors = document.getElementById(listid);
   listErrors.replaceChildren();
 
   errors.forEach((error)=>{
@@ -23,7 +23,7 @@ export function renderKpis(kpis){
     stock.textContent = kpis.totalStock;
 }
 
-export function renderPlants(plants) {
+export function renderPlants(plants, Edit) {
   const lists = document.getElementById("list-plants");
   lists.replaceChildren();
 
@@ -75,10 +75,11 @@ export function renderPlants(plants) {
     }
 
     list.append(actions);
+    edit.addEventListener("click",()=> Edit(plant));
     delet.addEventListener("click",()=>{
         if (confirm("Supprimer cette plante ?")){
         deletPlant(plant.id)
-        renderPlants(getPlants());
+        renderPlants(getPlants(), Edit);
         renderKpis(calculateKpis(getPlants()));
         }
     });
