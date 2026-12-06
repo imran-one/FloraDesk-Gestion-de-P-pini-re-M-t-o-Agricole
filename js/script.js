@@ -1,11 +1,41 @@
 import { calculateKpis } from "./kips.js";
 import { renderKpis, renderPlants, renderError } from "./render.js";
 import { readFormData, validatePlant } from "./validation.js";
-import { addplant, updatePlant, getPlants } from "./plants.js";
+import { addPlant, updatePlant, deletePlant, getPlants } from "./plants.js";
+import { applyFilters } from "./filter.js";
 
 const form = document.getElementById("plant-form");
 const dialog = document.getElementById("editDialog");
 const editForm = document.getElementById("editForm");
+const cherche = document.getElementById("search");
+const tri = document.getElementById("tri");
+const filter = document.getElementById("filter");
+
+function updateView() {
+  const result = applyFilters(
+    getPlants(),
+    cherche.value,
+    filter.value,
+    tri.value,
+  );
+
+  renderPlants(result, handleEdit, handleDelete);
+}
+
+function refresh() {
+  updateView();
+  renderKpis(calculateKpis(getPlants()));
+}
+
+cherche.addEventListener("input", updateView);
+tri.addEventListener("change", updateView);
+filter.addEventListener("change", updateView);
+
+function handleDelete(id) {
+  if (!confirm("Supprimer cette plante ?")) return;
+  deletePlant(id);
+  refresh();
+}
 
 function handleEdit(plant) {
   document.getElementById("edit-name").value = plant.name;
@@ -25,8 +55,7 @@ function handleEdit(plant) {
     if (errors.length === 0) {
       updatePlant(plant.id, data);
       dialog.close();
-      renderPlants(getPlants(), handleEdit);
-      renderKpis(calculateKpis(getPlants()));
+      refresh();
     }
   };
 
@@ -41,9 +70,8 @@ form.addEventListener("submit", (e) => {
   renderError(errors, "error-form");
 
   if (errors.length === 0) {
-    addplant(data);
-    renderPlants(getPlants(), handleEdit);
-    renderKpis(calculateKpis(getPlants()));
+    addPlant(data);
+    refresh();
     form.reset();
   }
 });
@@ -52,8 +80,4 @@ document.getElementById("cancel").addEventListener("click", () => {
   dialog.close();
 });
 
-function init() {
-  renderPlants(getPlants(), handleEdit);
-  renderKpis(calculateKpis(getPlants()));
-}
-init();
+refresh();

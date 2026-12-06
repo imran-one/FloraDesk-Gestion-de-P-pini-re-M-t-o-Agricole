@@ -1,12 +1,13 @@
-export function readFormData(prefex="") {
-  const name = document.getElementById(prefex+"name").value.trim();
-  const price = document.getElementById(prefex+"price").value;
-  const category = document.getElementById(prefex+"category").value;
-  const exposition = document.getElementById(prefex+"exposition").value;
-  const quantity = document.getElementById(prefex+"quantity").value;
-  const image = document.getElementById(prefex+"image").value.trim();
+export function readFormData(prefix = "") {
+  const name = document.getElementById(prefix + "name").value.trim();
+  const price = document.getElementById(prefix + "price").value;
+  const category = document.getElementById(prefix + "category").value;
+  const exposition = document.getElementById(prefix + "exposition").value;
+  const quantity = document.getElementById(prefix + "quantity").value;
+  const image = document.getElementById(prefix + "image").value.trim();
   return { name, category, exposition, quantity, price, image };
 }
+
 export function validatePlant(data) {
   const errors = [];
 

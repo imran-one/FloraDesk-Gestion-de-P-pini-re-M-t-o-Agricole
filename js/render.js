@@ -1,31 +1,36 @@
-import { deletPlant, getPlants } from "./plants.js";
-import { calculateKpis } from "./kips.js";
-
-export function renderError(errors,listid){
-  const listErrors = document.getElementById(listid);
+export function renderError(errors, listId) {
+  const listErrors = document.getElementById(listId);
   listErrors.replaceChildren();
 
-  errors.forEach((error)=>{
-    const li = document.createElement('li');
+  errors.forEach((error) => {
+    const li = document.createElement("li");
     li.textContent = error;
 
     listErrors.append(li);
   });
 }
 
-export function renderKpis(kpis){
-    const count = document.getElementById('kpi-count');
-    const value = document.getElementById('kpi-value');
-    const stock = document.getElementById('kpi-stock');
+export function renderKpis(kpis) {
+  const count = document.getElementById("kpi-count");
+  const value = document.getElementById("kpi-value");
+  const stock = document.getElementById("kpi-stock");
 
-    count.textContent = kpis.count;
-    value.textContent = kpis.totalValue;
-    stock.textContent = kpis.totalStock;
+  count.textContent = kpis.count;
+  value.textContent = Math.round(kpis.totalValue * 100) / 100;
+  stock.textContent = kpis.totalStock;
 }
 
-export function renderPlants(plants, onEdit) {
+export function renderPlants(plants, onEdit, onDelete) {
   const lists = document.getElementById("list-plants");
   lists.replaceChildren();
+
+  if (plants.length === 0) {
+    const empty = document.createElement("li");
+    empty.textContent = "Aucune plante trouvée.";
+    empty.className = "col-span-full text-center text-gray-500";
+    lists.append(empty);
+    return;
+  }
 
   plants.forEach((plant) => {
     const list = document.createElement("li");
@@ -52,7 +57,9 @@ export function renderPlants(plants, onEdit) {
     delet.className =
       "bg-red-600 text-white px-3 py-2 rounded-[5px] cursor-pointer transition duration-300 hover:bg-red-800";
 
-    img.src = plant.image;
+    if (plant.image) {
+      img.src = plant.image;
+    }
     img.alt = plant.name;
     name.textContent = plant.name;
     category.textContent = `Catégorie: ${plant.category}`;
@@ -75,14 +82,8 @@ export function renderPlants(plants, onEdit) {
     }
 
     list.append(actions);
-    edit.addEventListener("click",()=> onEdit(plant));
-    delet.addEventListener("click",()=>{
-        if (confirm("Supprimer cette plante ?")){
-        deletPlant(plant.id)
-        renderPlants(getPlants(), onEdit);
-        renderKpis(calculateKpis(getPlants()));
-        }
-    });
+    edit.addEventListener("click", () => onEdit(plant));
+    delet.addEventListener("click", () => onDelete(plant.id));
     lists.append(list);
   });
 }
