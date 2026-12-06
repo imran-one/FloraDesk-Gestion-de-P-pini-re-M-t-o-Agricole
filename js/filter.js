@@ -1,8 +1,8 @@
-export function sortPlants(plants, options) {
+function sortPlants(plants, options) {
     const sortedPlants=[...plants];
   switch (options) {
     case "quantity":
-        sortedPlants.sort((a,b)=>a.quantity - b.quantity);
+        sortedPlants.sort((a,b)=>b.quantity - a.quantity);
         break;
     case "title-asc":
       sortedPlants.sort((a, b) => a.name.localeCompare(b.name));
@@ -20,7 +20,7 @@ export function sortPlants(plants, options) {
   return sortedPlants;
 }
 
-export function filterPlants(plants, options) {
+function filterPlants(plants, options) {
   if (options !== "all") {
     const planFiltere = plants.filter((plant) => plant.category === options);
     return planFiltere;
@@ -28,9 +28,19 @@ export function filterPlants(plants, options) {
   return plants;
 }
 
-export function cherchePlants(plants,cherche){
+function cherchePlants(plants,cherche){
     if (cherche.trim()==""){
         return plants;
     }
     return plants.filter((plant)=> plant.name.toLowerCase().includes(cherche.toLowerCase().trim())|| (plant.scientificName || "").toLowerCase().includes(cherche.toLowerCase().trim()));
+}
+
+export function applyFilters(plants, cherche, category, tri) {
+    plants = cherchePlants(plants, cherche);
+
+    plants = filterPlants(plants,category);
+
+    plants = sortPlants(plants,tri);
+
+    return plants;
 }
