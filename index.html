@@ -41,17 +41,9 @@
                     <h2 class="text-[#2e7d32] text-2xl font-bold mb-5">Météo de la pépinière</h2>
                     <section class="bg-white p-4 md:p-5 mb-6 rounded-[10px] flex flex-col justify-between gap-y-4">
                         <div class="flex flex-wrap items-center gap-2 p-4 bg-[#f4f7f2] rounded-[10px]">
-                            <label for="city">Choisir une ville :</label>
-                            <select id="city" class="p-2.5 border border-[#ccc] rounded-[5px]">
-                                <option value="Casablanca">Casablanca</option>
-                                <option value="Rabat">Rabat</option>
-                                <option value="Agadir">Agadir</option>
-                                <option value="Marrakech">Marrakech</option>
-                            </select>
-
-                            <button type="button" id="weather-btn"
-                                class="bg-[#2e7d32] text-white px-[15px] py-2.5 rounded-[5px] cursor-pointer transition duration-300 hover:bg-[#1b5e20] hover:scale-105">Voir
-                                la météo</button>
+                            <label for="city">Saisir une ville :</label>
+                            <input type="text" id="city" placeholder="Ex : Rabat"
+                                class="p-2.5 border border-[#ccc] rounded-[5px]">
                         </div>
                         <div class="flex flex-wrap gap-10 justify-center items-center m-auto">
                             <p class="p-4 bg-[#f4f7f2] rounded-[10px]">Température : <span id="weather-temp">--</span> °C</p>
