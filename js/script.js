@@ -1,8 +1,16 @@
 import { calculateKpis } from "./kips.js";
-import { renderKpis, renderPlants, renderError } from "./render.js";
+import {
+  renderKpis,
+  renderPlants,
+  renderError,
+  renderWeather,
+  renderWeatherMessage,
+} from "./render.js";
 import { readFormData, validatePlant } from "./validation.js";
 import { addPlant, updatePlant, deletePlant, getPlants } from "./plants.js";
 import { applyFilters } from "./filter.js";
+import { getWeather } from "./api.js";
+import { getAdvice } from "./weather.js";
 
 const form = document.getElementById("plant-form");
 const dialog = document.getElementById("editDialog");
@@ -10,6 +18,7 @@ const editForm = document.getElementById("editForm");
 const cherche = document.getElementById("search");
 const tri = document.getElementById("tri");
 const filter = document.getElementById("filter");
+const city = document.getElementById("city");
 
 function updateView() {
   const result = applyFilters(
@@ -78,6 +87,31 @@ form.addEventListener("submit", (e) => {
 
 document.getElementById("cancel").addEventListener("click", () => {
   dialog.close();
+});
+
+async function showWeather() {
+  const cityName = city.value.trim();
+
+  if (cityName === "") {
+    renderWeather({ temperature: "--", wind: "--" });
+    renderWeatherMessage("Veuillez saisir la ville.", true);
+    return;
+  }
+
+  renderWeatherMessage("Chargement...");
+
+  try {
+    const weather = await getWeather(cityName);
+    renderWeather(weather);
+    renderWeatherMessage(getAdvice(weather));
+  } catch (error) {
+    renderWeather({ temperature: "--", wind: "--" });
+    renderWeatherMessage(error.message, true);
+  }
+}
+
+city.addEventListener("input", (e) => {
+  showWeather();
 });
 
 refresh();

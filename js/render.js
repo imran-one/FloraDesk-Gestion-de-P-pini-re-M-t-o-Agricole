@@ -20,6 +20,19 @@ export function renderKpis(kpis) {
   stock.textContent = kpis.totalStock;
 }
 
+export function renderWeather(weather) {
+  document.getElementById("weather-temp").textContent = weather.temperature;
+  document.getElementById("weather-wind").textContent = weather.wind;
+}
+
+export function renderWeatherMessage(text, isError = false) {
+  const message = document.getElementById("weather-message");
+  message.textContent = text;
+  message.className = isError
+    ? "text-center text-red-700 font-bold"
+    : "text-center";
+}
+
 export function renderPlants(plants, onEdit, onDelete) {
   const lists = document.getElementById("list-plants");
   lists.replaceChildren();
