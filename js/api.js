@@ -20,7 +20,7 @@ async function fetchJson(url) {
   return response.json();
 }
 
-export async function getWeather(city) {0
+export async function getWeather(city) {
   const geoUrl = `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1`;
   const geoData = await fetchJson(geoUrl);
 
